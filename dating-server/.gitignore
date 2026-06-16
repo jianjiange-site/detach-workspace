@@ -1,0 +1,83 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/
+
+# Gradle
+.gradle/
+build/
+
+# IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+*.swp
+*.swo
+.DS_Store
+.vscode/
+.project
+.classpath
+.settings/
+
+# Build
+*.class
+*.pyc
+__pycache__/
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Config (never commit real credentials)
+.env
+.env.*
+!.env.*.example
+application-local.yml
+application-local-*.yml
+*.local.yml
+deploy/.env
+deploy/.env.*
+deploy/.env.deploy
+
+# Log
+logs/
+*.log
+
+# Test
+test-output/
+surefire-reports/
+
+# Docker
+.dockerignore
+
+# Python
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

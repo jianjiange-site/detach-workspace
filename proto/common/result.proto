@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package dating.common;
+
+option java_multiple_files = true;
+option java_package = "com.dating.common.proto";
+option java_outer_classname = "ResultProto";
+
+// 通用响应结构
+message Result {
+  int32 code = 1;
+  string message = 2;
+  bytes data = 3;
+}
+
+// 分页请求
+message PageRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+  string sort_by = 3;
+  bool ascending = 4;
+}
+
+// 分页响应
+message PageResponse {
+  int32 total = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+  int32 total_pages = 4;
+}

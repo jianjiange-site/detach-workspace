@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: dating-example-service
+
+server:
+  port: 8090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

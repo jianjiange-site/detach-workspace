@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: dating-im-service
+  datasource:
+    url: jdbc:postgresql://38.76.188.242:5433/dating_dev_detach?stringtype=unspecified
+    username: jianjian_test
+    password: MpR5rGjss2Ly6vJFAhaxAwNqVAGVoP7V
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-init-sql: SET TIME ZONE 'UTC'
+  data:
+    redis:
+      host: 38.76.188.242
+      port: 6380
+      password: sNuP9gZScsj88QbEyTujffOvRCCH9Kv1
+      database: 1
+      timeout: 3s
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 38.76.188.242:8848
+        namespace: dev-detach
+        username: nacos
+        password: jianjiange
+      config:
+        server-addr: 38.76.188.242:8848
+        namespace: dev-detach
+        username: nacos
+        password: jianjiange
+        file-extension: yaml
+
+# dating-common ObjectStorage（MinIO 走 S3 协议）
+dating:
+  object-storage:
+    provider: s3
+    endpoint: https://minio-api.jianjiange.site
+    region: us-east-1
+    access-key: admin
+    secret-key: GorLDkuOhGyK5c1RXh2gaPooXgtso/MR
+    path-style-access: true
+    bucket: dating-detach
+
+# OpenIM 配置
+openim:
+  api-url: https://nexus-mind.chatvibe.me/api
+  ws-url: wss://nexus-mind.chatvibe.me/msg_gateway
+  chat-url: https://nexus-mind.chatvibe.me/chat
+  # admin secret 需要找管理员获取，不要明文写入配置文件
+
+server:
+  port: 8082
+
+logging:
+  level:
+    root: INFO
+    com.dating: DEBUG

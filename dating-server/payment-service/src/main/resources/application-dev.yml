@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: dating-payment-service
+  datasource:
+    url: jdbc:postgresql://38.76.188.242:5433/dating_dev_detach?stringtype=unspecified
+    username: jianjian_test
+    password: MpR5rGjss2Ly6vJFAhaxAwNqVAGVoP7V
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-init-sql: SET TIME ZONE 'UTC'
+  data:
+    redis:
+      host: 38.76.188.242
+      port: 6380
+      password: sNuP9gZScsj88QbEyTujffOvRCCH9Kv1
+      database: 1
+      timeout: 3s
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 38.76.188.242:8848
+        namespace: dev-detach
+        username: nacos
+        password: jianjiange
+      config:
+        server-addr: 38.76.188.242:8848
+        namespace: dev-detach
+        username: nacos
+        password: jianjiange
+        file-extension: yaml
+
+server:
+  port: 8085
+
+logging:
+  level:
+    root: INFO
+    com.dating: DEBUG
