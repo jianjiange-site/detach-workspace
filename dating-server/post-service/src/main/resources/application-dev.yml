@@ -30,6 +30,11 @@ spring:
         username: nacos
         password: jianjiange
         file-extension: yaml
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    table: flyway_history_post
 
 # dating-common ObjectStorage（MinIO 走 S3 协议）
 dating:
@@ -42,8 +47,18 @@ dating:
     path-style-access: true
     bucket: dating-detach
 
+# 应用缓存 key 前缀
+app:
+  cache:
+    key-prefix: detach
+
 server:
   port: 8084
+
+# gRPC 配置
+grpc:
+  server:
+    port: 9094
 
 logging:
   level:

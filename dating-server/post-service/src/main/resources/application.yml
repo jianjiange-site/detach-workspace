@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: dating-post-service
+
+server:
+  port: 8084
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# gRPC 配置
+grpc:
+  server:
+    port: 9094

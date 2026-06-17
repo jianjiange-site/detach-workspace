@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dating.post.mapper.PostStatsMapper">
+
+    <select id="selectBatchByPostIds" resultType="com.dating.post.entity.PostStats">
+        SELECT * FROM post_stats
+        WHERE post_id IN
+        <foreach collection="postIds" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="incrLikeCount">
+        UPDATE post_stats
+        SET like_count = like_count + #{delta},
+            updated_at = NOW()
+        WHERE post_id = #{postId}
+    </update>
+
+    <update id="incrCommentCount">
+        UPDATE post_stats
+        SET comment_count = comment_count + #{delta},
+            updated_at = NOW()
+        WHERE post_id = #{postId}
+    </update>
+
+</mapper>

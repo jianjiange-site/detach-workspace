@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dating.post.mapper.PostImageMapper">
+
+    <select id="selectByPostId" resultType="com.dating.post.entity.PostImage">
+        SELECT * FROM post_images
+        WHERE post_id = #{postId}
+        ORDER BY sort_order ASC
+    </select>
+
+</mapper>
